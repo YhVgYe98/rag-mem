@@ -1,0 +1,7 @@
+name: rag-mem
+version: 0.6.0
+build_date: 2026-12-25
+git_commit: initial public release
+git_subject: standard DSH bundle packaging and rename to rag-mem
+working_tree: standard bundle manifest, locale metadata, icon, client module id and panel route renamed
+node: v26.15.1

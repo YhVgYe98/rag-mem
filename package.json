@@ -1,0 +1,74 @@
+{
+  "name": "rag-mem",
+  "version": "0.6.0",
+  "description": "Local RAG memory for DeepSeek Harness: raw-history retrieval over harness sessions, distilled knowledge atoms, and a small core layer.",
+  "type": "module",
+  "icon": "icon.svg",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "docs",
+    "scripts",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "models.lock.json",
+    "README.md",
+    "VERSION.txt"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YhVgYe98/rag-mem.git"
+  },
+  "homepage": "https://github.com/YhVgYe98/rag-mem#readme",
+  "bugs": {
+    "url": "https://github.com/YhVgYe98/rag-mem/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "rag"
+  ],
+  "scripts": {
+    "download-models": "node scripts/download_models.mjs",
+    "knowledge": "node scripts/knowledge.mjs",
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-llm": "^0.2.2-rc.1 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-tools": "^0.2.2-rc.1 || ^0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.31.1",
+    "tokenizers": "0.23.2"
+  }
+}

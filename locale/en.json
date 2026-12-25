@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "rag-mem",
+    "description": "Local RAG memory for DeepSeek Harness. Captures conversation history, distills knowledge atoms in the background, keeps a small always-on core, and recalls relevant history and knowledge with local embedding and cross-encoder reranking. Local model files must be downloaded first; background distillation needs a configured LLM route."
+  }
+}

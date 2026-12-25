@@ -1,0 +1,8 @@
+node_modules
+*.db
+*.db-wal
+*.db-shm
+*.f32
+*.bak
+*.bak.*
+.DS_Store

@@ -1,0 +1,13 @@
+# rag-mem bundle patch: inserts the Host plugin row. The web Client half is
+# loaded from the package's dsh.client declaration and ./client export.
+- insert:
+    - id: rag-mem
+      name: rag-mem
+      config:
+        designVersion: 2
+        inject:
+          seedL1MaxItems: 8
+          seedL0MaxItems: 8
+          everyTurns: 5
+          l1MaxItems: 4
+          l0MaxItems: 4
