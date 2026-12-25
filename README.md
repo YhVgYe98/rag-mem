@@ -36,6 +36,15 @@ rag-mem 是 DeepSeek Harness 的本地 RAG 记忆插件。它保存完整对话�
    安装源使用 pnpm 拉取，GitHub 仓库按默认分支打包。要固定版本，可以在地址后加 `#<commit>`。
 
 2. 如果安装时提示待批准的原生依赖安装脚本，例如 `onnxruntime-node`，按页面提示允许后重试。
+
+   `onnxruntime-node` 的 CPU 原生库已经打包在 npm 包内，postinstall 只补充 CUDA 等可选组件。如果安装日志出现 `Failed to download build list`、HTTP 302 或超时，可在 profile 的 `pnpm-workspace.yaml` 中关闭该脚本后重试：
+
+   ```yaml
+   allowBuilds:
+     onnxruntime-node: false
+   ```
+
+   命令行安装也可以在命令前加环境变量 `ONNXRUNTIME_NODE_INSTALL=skip`。
 3. 下载模型文件：
 
    ```bash
